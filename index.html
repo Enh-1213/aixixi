@@ -1537,6 +1537,18 @@
   var dragged = false;
   var downAt = 0;
   var idleTimer = 0;
+  var autoFullscreenTried = false;
+
+  function requestPageFullscreen() {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) { return; }
+      var el = document.documentElement;
+      var request = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (!request) { return; }
+      var result = request.call(el);
+      if (result && typeof result.catch === 'function') { result.catch(function () {}); }
+    } catch (e) {}
+  }
 
   function wakeCursor() {
     document.body.classList.remove('cursor-idle');
@@ -1556,9 +1568,17 @@
     } catch (e) {}
   }
 
-  function beginInput(id, x, y) {
+  function beginInput(id, x, y, pointerType) {
     wakeCursor();
     ensureAudio();
+    var coarse = false;
+    try {
+      coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    } catch (e) {}
+    if (!autoFullscreenTried && ((pointerType && pointerType !== 'mouse') || coarse)) {
+      autoFullscreenTried = true;
+      requestPageFullscreen();
+    }
     if (introActive) { return; }
     if (activeId !== null) { return; }
     activeId = id;
@@ -1595,7 +1615,7 @@
     if (window.PointerEvent) {
       window.addEventListener('pointerdown', function (e) {
         if (e.button !== undefined && e.button !== 0) { return; }
-        beginInput(e.pointerId, e.clientX, e.clientY);
+        beginInput(e.pointerId, e.clientX, e.clientY, e.pointerType);
       }, { passive: true });
       window.addEventListener('pointermove', function (e) {
         moveInput(e.pointerId, e.clientX, e.clientY);
@@ -1609,7 +1629,7 @@
     } else {
       window.addEventListener('mousedown', function (e) {
         if (e.button !== 0) { return; }
-        beginInput('mouse', e.clientX, e.clientY);
+        beginInput('mouse', e.clientX, e.clientY, 'mouse');
       });
       window.addEventListener('mousemove', function (e) {
         moveInput('mouse', e.clientX, e.clientY);
@@ -1619,7 +1639,7 @@
       });
       window.addEventListener('touchstart', function (e) {
         var t = e.changedTouches && e.changedTouches[0];
-        if (t) { beginInput('touch', t.clientX, t.clientY); }
+        if (t) { beginInput('touch', t.clientX, t.clientY, 'touch'); }
         if (e.preventDefault) { e.preventDefault(); }
       }, { passive: false });
       window.addEventListener('touchmove', function (e) {
@@ -1637,6 +1657,9 @@
       }, { passive: true });
     }
     window.addEventListener('mousemove', wakeCursor, { passive: true });
+    window.addEventListener('dblclick', function () {
+      requestPageFullscreen();
+    }, { passive: true });
     wakeCursor();
   }
 
@@ -1804,7 +1827,8 @@
     },
     fire: fireAt,
     heart: function (x, y) { spawnHeartBurst(x, y, 1); },
-    round: function (x, y) { spawnRoundBurst(x, y, 1); }
+    round: function (x, y) { spawnRoundBurst(x, y, 1); },
+    fullscreen: requestPageFullscreen
   };
 
   boot();
