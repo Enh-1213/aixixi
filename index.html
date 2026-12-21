@@ -226,6 +226,7 @@
     coral: [255, 132, 92],
     rose: [255, 96, 122],
     pink: [255, 146, 196],
+    blush: [255, 184, 214],
     amber: [255, 163, 74],
     ice: [148, 214, 255],
     violet: [196, 152, 255]
@@ -418,56 +419,60 @@
    *  Scene data
    * ------------------------------------------------------------------ */
   var TREE_PALETTE = [
-    ['emerald', 0.34], ['gold', 0.30], ['mint', 0.145], ['amber', 0.055],
-    ['ivory', 0.07], ['coral', 0.04], ['teal', 0.03], ['rose', 0.02]
+    ['rose', 0.25], ['pink', 0.26], ['blush', 0.22], ['gold', 0.18],
+    ['ivory', 0.05], ['coral', 0.01], ['violet', 0.02], ['amber', 0.01]
   ];
   var LIGHT_PALETTE = [
-    ['gold', 0.58], ['amber', 0.06], ['mint', 0.11], ['emerald', 0.09],
-    ['ivory', 0.08], ['rose', 0.05], ['teal', 0.02], ['coral', 0.01]
+    ['gold', 0.50], ['ivory', 0.15], ['amber', 0.10], ['blush', 0.10],
+    ['pink', 0.07], ['rose', 0.04], ['violet', 0.04]
   ];
   var ORNAMENT_PALETTE = [
-    ['gold', 0.55], ['amber', 0.06], ['rose', 0.16], ['teal', 0.08],
-    ['ivory', 0.10], ['coral', 0.05]
+    ['gold', 0.50], ['rose', 0.18], ['blush', 0.12], ['ivory', 0.08],
+    ['amber', 0.06], ['pink', 0.04], ['coral', 0.02]
   ];
   var GALAXY_PALETTE = [
-    ['emerald', 0.38], ['mint', 0.16], ['gold', 0.23], ['ivory', 0.08],
-    ['teal', 0.055], ['coral', 0.055], ['rose', 0.03]
+    ['rose', 0.26], ['pink', 0.20], ['gold', 0.24], ['blush', 0.10],
+    ['ivory', 0.07], ['violet', 0.05], ['coral', 0.04], ['amber', 0.04]
   ];
-  var GALAXY_GREEN = [
-    ['emerald', 0.41], ['mint', 0.18], ['gold', 0.18], ['teal', 0.075],
-    ['ivory', 0.045], ['ice', 0.045], ['coral', 0.03], ['amber', 0.02], ['rose', 0.015]
+  var GALAXY_ROSE = [
+    ['rose', 0.30], ['pink', 0.22], ['blush', 0.14], ['gold', 0.16],
+    ['coral', 0.05], ['ivory', 0.05], ['violet', 0.06], ['amber', 0.02]
+  ];
+  var GALAXY_ROSE = [
+    ['rose', 0.26], ['pink', 0.22], ['blush', 0.14], ['gold', 0.22],
+    ['ivory', 0.05], ['violet', 0.04], ['coral', 0.04], ['amber', 0.03]
   ];
   var GALAXY_GOLD = [
-    ['gold', 0.40], ['emerald', 0.17], ['ivory', 0.11], ['amber', 0.08],
-    ['mint', 0.07], ['ice', 0.05], ['coral', 0.045], ['rose', 0.04], ['violet', 0.035]
+    ['gold', 0.46], ['amber', 0.10], ['ivory', 0.10], ['blush', 0.12],
+    ['pink', 0.10], ['rose', 0.05], ['violet', 0.04], ['coral', 0.03]
   ];
   var COSMIC_PALETTE = [
-    ['ice', 0.24], ['violet', 0.22], ['mint', 0.17], ['teal', 0.14],
-    ['rose', 0.11], ['gold', 0.12]
+    ['violet', 0.28], ['pink', 0.22], ['rose', 0.10], ['gold', 0.20],
+    ['ice', 0.12], ['amber', 0.05], ['blush', 0.03]
   ];
   var HEART_PALETTE = [
-    ['rose', 0.34], ['pink', 0.28], ['coral', 0.14], ['ivory', 0.10],
-    ['gold', 0.08], ['violet', 0.06]
+    ['rose', 0.28], ['pink', 0.28], ['blush', 0.16], ['coral', 0.10],
+    ['ivory', 0.07], ['gold', 0.07], ['violet', 0.04]
   ];
   var DUST_PALETTE = [
-    ['emerald', 0.32], ['gold', 0.26], ['mint', 0.12], ['amber', 0.08],
-    ['ivory', 0.07], ['coral', 0.075], ['teal', 0.04], ['rose', 0.035]
+    ['gold', 0.31], ['rose', 0.21], ['pink', 0.20], ['blush', 0.10],
+    ['ivory', 0.07], ['violet', 0.04], ['amber', 0.05], ['coral', 0.02]
   ];
   var DUST_BRIGHT_PALETTE = [
-    ['gold', 0.28], ['emerald', 0.25], ['ivory', 0.13], ['amber', 0.10],
-    ['mint', 0.08], ['coral', 0.08], ['rose', 0.05], ['teal', 0.03]
+    ['gold', 0.35], ['rose', 0.16], ['pink', 0.18], ['blush', 0.12],
+    ['ivory', 0.07], ['amber', 0.07], ['violet', 0.03], ['coral', 0.02]
   ];
   var STAR_PALETTE = [
-    ['ivory', 0.42], ['gold', 0.19], ['ice', 0.13], ['mint', 0.10],
-    ['violet', 0.07], ['rose', 0.05], ['teal', 0.04]
+    ['ivory', 0.40], ['gold', 0.22], ['pink', 0.14], ['blush', 0.08],
+    ['ice', 0.06], ['violet', 0.06], ['rose', 0.04]
   ];
   var FIREWORK_SCHEMES = [
-    ['gold', 'ivory', 'amber'],
-    ['emerald', 'mint', 'ivory'],
-    ['rose', 'coral', 'ivory', 'gold'],
-    ['ice', 'mint', 'ivory'],
-    ['violet', 'ice', 'ivory'],
-    ['emerald', 'gold', 'ivory', 'teal']
+    ['gold', 'ivory', 'blush'],
+    ['rose', 'pink', 'ivory'],
+    ['rose', 'coral', 'gold', 'ivory'],
+    ['pink', 'ice', 'ivory'],
+    ['violet', 'rose', 'ivory'],
+    ['gold', 'amber', 'rose']
   ];
 
   var W = 1, H = 1, DPR = 1, portrait = false;
@@ -616,7 +621,7 @@
 
     // Four arms of a softly tilted, slowly turning spiral galaxy.
     for (arm = 0; arm < 4; arm++) {
-      var armPal = (arm % 2 === 0) ? GALAXY_GREEN : GALAXY_GOLD;
+      var armPal = (arm % 2 === 0) ? GALAXY_ROSE : GALAXY_GOLD;
       for (i = 0; i < 480; i++) {
         r = 0.05 + 0.94 * Math.pow(rng(), 0.95) + gauss() * 0.012;
         r = clamp(r, 0.03, 1.0);
@@ -648,7 +653,7 @@
     for (i = 0; i < 100; i++) {
       r = Math.pow(rng(), 1.9) * 0.30;
       theta = rand(0, TAU);
-      color = rng() < 0.55 ? 'gold' : (rng() < 0.6 ? 'ivory' : 'emerald');
+      color = rng() < 0.52 ? 'gold' : (rng() < 0.55 ? 'ivory' : (rng() < 0.6 ? 'blush' : 'pink'));
       addG(r, theta, gauss() * 0.020, color, 0.75 + rng() * 0.90,
         0.55 + rng() * 0.38, 0.05 + rng() * 0.15, 0.4 + rng() * 1.0);
     }
@@ -663,9 +668,9 @@
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
 
     var base = g.createLinearGradient(0, 0, 0, H);
-    base.addColorStop(0, '#010208');
-    base.addColorStop(0.45, '#020510');
-    base.addColorStop(1, '#020806');
+    base.addColorStop(0, '#010107');
+    base.addColorStop(0.45, '#05030d');
+    base.addColorStop(1, '#030207');
     g.fillStyle = base;
     g.fillRect(0, 0, W, H);
 
@@ -676,36 +681,36 @@
       g.fillRect(0, 0, W, H);
     }
     softGlow(L.cx, L.baseY - L.S * 0.14, Math.max(W, H) * 0.60, [
-      [0, 'rgba(10,54,40,.58)'], [0.42, 'rgba(6,24,20,.23)'], [1, 'rgba(0,0,0,0)']
+      [0, 'rgba(100,24,62,.58)'], [0.42, 'rgba(38,10,28,.24)'], [1, 'rgba(0,0,0,0)']
     ]);
     softGlow(L.cx, H * 0.26, Math.max(W, H) * 0.54, [
-      [0, 'rgba(10,24,47,.18)'], [0.55, 'rgba(5,12,24,.06)'], [1, 'rgba(0,0,0,0)']
+      [0, 'rgba(22,20,58,.18)'], [0.55, 'rgba(10,8,28,.06)'], [1, 'rgba(0,0,0,0)']
     ]);
     softGlow(L.cx, L.baseY, L.S * 1.9, [
-      [0, 'rgba(255,185,80,.15)'], [0.35, 'rgba(75,150,105,.08)'], [1, 'rgba(0,0,0,0)']
+      [0, 'rgba(255,185,80,.19)'], [0.35, 'rgba(200,75,140,.08)'], [1, 'rgba(0,0,0,0)']
     ]);
-    // A smaller emerald-and-gold halo hugs the tree, so it stays the focal
+    // A smaller rose-and-gold halo hugs the tree, so it stays the focal
     // point even when the surrounding star field is busy.
     softGlow(L.cx, L.baseY - L.S * 0.36, L.S * 0.78, [
-      [0, 'rgba(48,190,120,.12)'], [0.45, 'rgba(14,68,44,.06)'], [1, 'rgba(0,0,0,0)']
+      [0, 'rgba(255,92,176,.13)'], [0.45, 'rgba(80,20,60,.06)'], [1, 'rgba(0,0,0,0)']
     ]);
     softGlow(L.cx, L.baseY - L.S * 0.44, L.S * 0.92, [
-      [0, 'rgba(255,196,92,.10)'], [0.45, 'rgba(255,165,64,.045)'], [1, 'rgba(0,0,0,0)']
+      [0, 'rgba(255,196,92,.13)'], [0.45, 'rgba(255,165,64,.055)'], [1, 'rgba(0,0,0,0)']
     ]);
 
-    // A restrained veil of cool nebula colour; the dense star field does the
-    // real work so the result stays rich rather than milky.
+    // A restrained veil of violet, rose and gold nebula colour; the dense
+    // pink-gold star field does the real work.
     softGlow(W * 0.10, H * 0.28, Math.max(W, H) * 0.48, [
-      [0, 'rgba(64,92,255,.095)'], [0.42, 'rgba(84,54,205,.050)'], [1, 'rgba(20,10,80,0)']
+      [0, 'rgba(74,84,255,.080)'], [0.42, 'rgba(96,50,210,.045)'], [1, 'rgba(20,10,80,0)']
     ]);
     softGlow(W * 0.91, H * 0.25, Math.max(W, H) * 0.44, [
-      [0, 'rgba(255,78,176,.060)'], [0.42, 'rgba(113,55,215,.045)'], [1, 'rgba(20,10,80,0)']
+      [0, 'rgba(255,84,180,.090)'], [0.42, 'rgba(125,55,220,.050)'], [1, 'rgba(20,10,80,0)']
     ]);
     softGlow(W * 0.16, H * 0.76, Math.max(W, H) * 0.50, [
-      [0, 'rgba(48,146,255,.050)'], [0.45, 'rgba(40,85,190,.025)'], [1, 'rgba(0,0,20,0)']
+      [0, 'rgba(108,78,240,.055)'], [0.45, 'rgba(70,40,160,.028)'], [1, 'rgba(0,0,20,0)']
     ]);
     softGlow(W * 0.88, H * 0.74, Math.max(W, H) * 0.48, [
-      [0, 'rgba(118,70,255,.050)'], [0.45, 'rgba(85,40,180,.025)'], [1, 'rgba(10,0,25,0)']
+      [0, 'rgba(255,100,170,.060)'], [0.45, 'rgba(140,55,160,.030)'], [1, 'rgba(10,0,25,0)']
     ]);
 
     var brng = mulberry32(0xBEEFCAFE);
@@ -1027,8 +1032,8 @@
    * ------------------------------------------------------------------ */
   function drawAurora() {
     var ribbons = [
-      { x: 0.15, w: 0.20, top: 0.00, bottom: 0.60, cA: [68, 255, 198], cB: [80, 170, 255], phase: 0.0, speed: 0.105, base: 0.060 },
-      { x: 0.85, w: 0.19, top: 0.01, bottom: 0.57, cA: [172, 115, 255], cB: [255, 125, 205], phase: 2.4, speed: 0.087, base: 0.054 }
+      { x: 0.15, w: 0.20, top: 0.00, bottom: 0.60, cA: [255, 104, 178], cB: [150, 100, 255], phase: 0.0, speed: 0.105, base: 0.060 },
+      { x: 0.85, w: 0.19, top: 0.01, bottom: 0.57, cA: [255, 186, 108], cB: [255, 112, 196], phase: 2.4, speed: 0.087, base: 0.054 }
     ];
     for (var r = 0; r < ribbons.length; r++) {
       var rb = ribbons[r];
@@ -1086,11 +1091,11 @@
     ctx.globalAlpha = Math.max(0, a1);
     ctx.drawImage(SPR.violet, W * 0.12 - maxD * 0.40, H * 0.30 - maxD * 0.40, maxD * 0.80, maxD * 0.80);
     ctx.globalAlpha = Math.max(0, a2);
-    ctx.drawImage(SPR.ice, W * 0.89 - maxD * 0.34, H * 0.26 - maxD * 0.34, maxD * 0.68, maxD * 0.68);
+    ctx.drawImage(SPR.pink, W * 0.89 - maxD * 0.34, H * 0.26 - maxD * 0.34, maxD * 0.68, maxD * 0.68);
     ctx.globalAlpha = Math.max(0, a3);
-    ctx.drawImage(SPR.teal, W * 0.20 - maxD * 0.31, H * 0.78 - maxD * 0.31, maxD * 0.62, maxD * 0.62);
+    ctx.drawImage(SPR.rose, W * 0.20 - maxD * 0.31, H * 0.78 - maxD * 0.31, maxD * 0.62, maxD * 0.62);
     ctx.globalAlpha = Math.max(0, a4);
-    ctx.drawImage(SPR.rose, W * 0.84 - maxD * 0.32, H * 0.76 - maxD * 0.32, maxD * 0.64, maxD * 0.64);
+    ctx.drawImage(SPR.gold, W * 0.84 - maxD * 0.32, H * 0.76 - maxD * 0.32, maxD * 0.64, maxD * 0.64);
     ctx.globalAlpha = 1;
   }
 
